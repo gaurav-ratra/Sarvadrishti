@@ -1711,6 +1711,30 @@ ol.dtl{display:block!important;flex-wrap:nowrap!important}ol.dtl>li{display:grid
 .hme-sleeve[data-trad="vedic"] .sleeve-body,.sleeve[data-trad="vedic"] .sleeve-body,#inside[data-trad="vedic"] .tradbody{border-top-left-radius:0}
 .hme-sleeve[data-trad="western"] .sleeve-body,.sleeve[data-trad="western"] .sleeve-body,#inside[data-trad="western"] .tradbody{border-top-right-radius:0}
 .hme-sleeve .sleeve-body,.sleeve[data-trad="vedic"] .sleeve-body,.sleeve[data-trad="western"] .sleeve-body,#inside .tradbody{border-top-left-radius:0!important;border-top-right-radius:0!important}
+/* ===== v50: tarot follows light theme ===== */
+:root[data-theme="light"] .tapp{--ink:#1D1634;--muted:#5F5680;--line:rgba(75,51,184,.2);--edge:rgba(75,51,184,.2);--accent:#4B33B8;--gold:#9A6A12;--btnink:#1A1033;--b1:#F2B84B;--b2:#F2B84B;--b3:#F2B84B;--surface:rgba(255,255,255,.72);--surface2:rgba(75,51,184,.08);--good:#1F7A46;--warn:#9A6A12;--bad:#B8322B;--gl1:rgba(255,255,255,.85);--gl2:rgba(255,255,255,.5);--inhi:rgba(255,255,255,.95);--shadowc:rgba(60,40,140,.22);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 30px 60px -34px rgba(75,51,184,.35);background:radial-gradient(90% 36% at 50% 0%,rgba(150,120,240,.28),transparent 70%),radial-gradient(70% 36% at 100% 100%,rgba(236,150,200,.3),transparent 70%),linear-gradient(180deg,#F8F5FF 0%,#EFE9FC 55%,#FAEEF6 100%)}
+:root[data-theme="light"] .tapp .tinfo{background:rgba(255,255,255,.75)}
+:root[data-theme="light"] .tapp .tcard .f{box-shadow:0 16px 26px -14px rgba(60,40,140,.45)}
+:root[data-theme="light"] .tapp input,:root[data-theme="light"] .tapp textarea,:root[data-theme="light"] .tapp select,:root[data-theme="light"] .tapp .tfield input{background:#fff;color:#1D1634;border:1px solid rgba(75,51,184,.28);-webkit-text-fill-color:#1D1634}
+:root[data-theme="light"] .tapp input::placeholder,:root[data-theme="light"] .tapp textarea::placeholder{color:#7A7196;opacity:1}
+@media (prefers-color-scheme:light){
+:root:not([data-theme="dark"]) .tapp{--ink:#1D1634;--muted:#5F5680;--line:rgba(75,51,184,.2);--edge:rgba(75,51,184,.2);--accent:#4B33B8;--gold:#9A6A12;--btnink:#1A1033;--b1:#F2B84B;--b2:#F2B84B;--b3:#F2B84B;--surface:rgba(255,255,255,.72);--surface2:rgba(75,51,184,.08);--good:#1F7A46;--warn:#9A6A12;--bad:#B8322B;--gl1:rgba(255,255,255,.85);--gl2:rgba(255,255,255,.5);--inhi:rgba(255,255,255,.95);--shadowc:rgba(60,40,140,.22);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 30px 60px -34px rgba(75,51,184,.35);background:radial-gradient(90% 36% at 50% 0%,rgba(150,120,240,.28),transparent 70%),radial-gradient(70% 36% at 100% 100%,rgba(236,150,200,.3),transparent 70%),linear-gradient(180deg,#F8F5FF 0%,#EFE9FC 55%,#FAEEF6 100%)}
+:root:not([data-theme="dark"]) .tapp .tinfo{background:rgba(255,255,255,.75)}
+:root:not([data-theme="dark"]) .tapp .tcard .f{box-shadow:0 16px 26px -14px rgba(60,40,140,.45)}
+:root:not([data-theme="dark"]) .tapp input,:root:not([data-theme="dark"]) .tapp textarea,:root:not([data-theme="dark"]) .tapp select,:root:not([data-theme="dark"]) .tapp .tfield input{background:#fff;color:#1D1634;border:1px solid rgba(75,51,184,.28);-webkit-text-fill-color:#1D1634}
+:root:not([data-theme="dark"]) .tapp input::placeholder,:root:not([data-theme="dark"]) .tapp textarea::placeholder{color:#7A7196;opacity:1}
+}
+:root[data-theme="light"] .tapp .ttl,:root[data-theme="light"] .tapp .tbig,:root[data-theme="light"] .tapp .tip b,:root[data-theme="light"] .tapp h1,:root[data-theme="light"] .tapp h2,:root[data-theme="light"] .tapp h3{color:var(--ink)}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]) .tapp .ttl,:root:not([data-theme="dark"]) .tapp .tbig,:root:not([data-theme="dark"]) .tapp .tip b,:root:not([data-theme="dark"]) .tapp h1,:root:not([data-theme="dark"]) .tapp h2,:root:not([data-theme="dark"]) .tapp h3{color:var(--ink)}
+}
+:root[data-theme="light"] .tapp .tghost{color:var(--accent);font-weight:600}
+:root[data-theme="light"] .tapp .tile.hot{border-color:var(--accent);box-shadow:0 0 0 1px rgba(75,51,184,.35),0 12px 24px -10px rgba(75,51,184,.4)}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]) .tapp .tghost{color:var(--accent);font-weight:600}
+:root:not([data-theme="dark"]) .tapp .tile.hot{border-color:var(--accent);box-shadow:0 0 0 1px rgba(75,51,184,.35),0 12px 24px -10px rgba(75,51,184,.4)}
+}
+:root[data-theme="light"] .tapp .tcard .tlab b{color:var(--accent)}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]) .tapp .tcard .tlab b{color:var(--accent)}
+}
 </style>
 </head>
 <body>
