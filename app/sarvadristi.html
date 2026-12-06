@@ -1735,6 +1735,14 @@ ol.dtl{display:block!important;flex-wrap:nowrap!important}ol.dtl>li{display:grid
 :root[data-theme="light"] .tapp .tcard .tlab b{color:var(--accent)}
 @media (prefers-color-scheme:light){:root:not([data-theme="dark"]) .tapp .tcard .tlab b{color:var(--accent)}
 }
+/* ===== v51: simpler tarot reading ===== */
+.tinfo .tm,.tinfo .td{margin:6px 0 0;font-size:15px;line-height:1.5}.tinfo .tm b,.tinfo .td b{font-weight:600;color:var(--accent)}
+.tinfo .sum{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:12px}.tinfo .sum li{font-size:15px;line-height:1.5}
+.tinfo .sum li b{display:block;font:600 11px Outfit,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:2px}
+.tinfo .sum .vd{font:700 22px var(--serif);color:var(--ink)}
+:root[data-theme="light"] .tapp .tcard .tlab em{color:var(--ink)}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]) .tapp .tcard .tlab em{color:var(--ink)}
+}
 </style>
 </head>
 <body>
@@ -2869,18 +2877,23 @@ function renderFamily(C){const fam=loadFam(),full=fam.length>=FMAX,canPick=typeo
 
 /* ===== v19: interactive tarot (slots, tap to reveal, story, clarifier). Works without a profile. ===== */
 function tarotRoles(R){if(!R)return[];const r=[[R.lagnaLord,'lagna lord'],[R.moonLord,'Moon-sign lord'],[R.cm.lord,'running daśā lord']];if(R.ca)r.push([R.ca.lord,'antardaśā lord']);return r}
-function tarotInfoHTML(R,d,k,label){const c=TAROT[d.i],echo=c[3]?tarotRoles(R).filter(r=>r[0]===c[3]).map(r=>r[1]):[];
- return'<div class="tinfo" data-i="'+k+'"><div class="pos">'+label+'</div><h4>'+c[1]+' <span class="gr '+(d.rev?'warn':'good')+'">'+(d.rev?'Reversed':'Upright')+'</span></h4><p class="k">'+c[4]+'</p><p>'+(d.rev?c[6]:c[5])+'</p>'+(echo.length?'<p class="note">Echoes your '+echo.join(' and ')+' ('+c[3]+'): this card speaks to a theme already active in your chart.</p>':'')+'<p class="k">Reflect: '+(d.rev?'What is blocking or inverting this energy?':'Where can you act on this today?')+'</p></div>'}
+const TDO=['Take the first small step on something new, even if it is not perfect.','Pick one task and do it with full focus. You already have what you need.','Wait and listen before you decide. Notice what your gut already says.','Look after yourself and the people close to you. Let something grow.','Make a clear plan and set one firm boundary.','Ask someone experienced, or follow a method that already works.','Choose what matches your values, not what is easiest. Speak honestly.','Pick one direction and push through. Stay disciplined.','Stay calm and patient. Gentle persistence beats force.','Take quiet time alone to think before you act.','Accept that things are shifting. Adapt rather than resist.','Be fair and honest. Check the facts and sign nothing you have not read.','Pause and look at the situation from a different side.','Let go of what is finished so something new can start.','Aim for balance. Slow down and take things in small amounts.','Notice what has a hold on you, a habit or a worry, and loosen it by one step.','Expect a sudden change. Fix weak foundations now and stay calm.','Hold on to hope. Do one small thing that restores your energy.','Do not decide in a fog. Wait for clearer facts before you act.','Share good news and enjoy it. Go ahead with confidence.','Review the past, forgive yourself and make a clear decision.','Finish what you started, then celebrate it.'];
+const TPOS={'Past':'What shaped this','Present':'Where you stand','Path ahead':'Where it leads','Today':'Your message today','Answer':'The answer','You now':'Where you are','Your wish':'What you want','Your fear':'What you fear','In your favour':'What helps you','Against you':'What works against you','Likely outcome':'Where it is heading','Clarifier':'To clear things up'};
+const tdo=d=>d.rev?'Go slowly on this theme and do not force it. '+TAROT[d.i][6]:TDO[d.i];
+function tarotInfoHTML(R,d,k,label){const c=TAROT[d.i],echo=c[3]?tarotRoles(R).filter(r=>r[0]===c[3]).map(r=>r[1]):[],w=TPOS[label];
+ return'<div class="tinfo" data-i="'+k+'"><div class="pos">'+label+'</div><h4>'+c[1]+' <span class="gr '+(d.rev?'warn':'good')+'">'+(d.rev?'Reversed':'Upright')+'</span></h4><p class="tm">'+(w?'<b>'+w+':</b> ':'')+(d.rev?c[6]:c[5])+'</p><p class="td"><b>Do today:</b> '+(d.rev?'go slowly on this theme and do not force it.':TDO[d.i])+'</p>'+(echo.length?'<p class="note">Also active in your chart: your '+echo.join(' and ')+' ('+c[3]+').</p>':'')+'</div>'}
 function tarotCardHTML(d,k,lab){const c=TAROT[d.i];return'<div class="tcard ready" data-i="'+k+'" role="button" tabindex="0" aria-label="Reveal card '+(k+1)+(lab?', '+lab:'')+'"><div class="in"><div class="f">'+TAROT_BACK+'</div><div class="f front'+(d.rev?' rev':'')+'">'+tarotFace(d.i)+'</div></div>'+(lab?'<span class="tlab"><b>'+lab+'</b><em>'+c[1]+(d.rev?' · Reversed':'')+'</em></span>':'')+'</div>'}
 function tarotReadingHTML(R,draws,sp,q){const cfg=SPREADS[sp],lab=cfg.labels;let head='';
  if(sp==='yesno'){const c0=draws[0],y=YN[c0.i],v=y===0?0:(c0.rev?-y:y);head='<div class="yn" id="ynout" hidden><small>The cards lean</small><b>'+(v>0?'Yes':v<0?'No':'Not yet')+'</b><span>'+(v===0?'This one asks for patience or a clearer question.':v>0?'The energy is supportive, so move with care.':'The energy is resisting, so pause and look again.')+'</span></div>'}
  let row='<div class="trow big n'+draws.length+'" id="trow">',list='';draws.forEach((d,k)=>{row+=tarotCardHTML(d,k,lab[k]);list+=tarotInfoHTML(R,d,k,lab[k])});const dots=draws.length>2?'<div class="cdots" id="cdots" aria-hidden="true">'+draws.map((d,k)=>'<i'+(k?'':' class="on"')+'></i>').join('')+'</div>':'';
- return(q?'<p class="note">Your question: “'+esc(q)+'”</p>':'')+'<p class="tsub treveal">'+(draws.length>1?'Tap each card to turn it over.':'Tap the card to turn it over.')+'</p>'+head+row+'</div>'+dots+'<div class="tinfos" id="tinfos">'+list+'</div><div id="tstory"></div><button class="tghost" data-ta="revealall" id="revall">Reveal all</button>'}
-function storyHTML(R,draws,sp){const kw=d=>{const w=TAROT[d.i][4].split(' · ')[0];return d.rev?'a held-back '+w:w},lab=SPREADS[sp].labels;let t;
- if(draws.length===1){const c=TAROT[draws[0].i];t='Your card is <b>'+c[1]+(draws[0].rev?' (reversed)':'')+'</b>. The theme is '+kw(draws[0])+'. '+(draws[0].rev?c[6]:c[5])}
- else if(draws.length===3)t='Out of '+kw(draws[0])+', through '+kw(draws[1])+', towards '+kw(draws[2])+'. '+(draws[2].rev?'The road ahead asks you to clear something before it opens.':'The road ahead is open to the extent you act on it.');
- else{const up=draws.filter(d=>!d.rev).length;t=(up>=Math.ceil(draws.length*.67)?'Mostly upright: energy is flowing in your favour.':up<=Math.floor(draws.length*.34)?'Mostly reversed: this is a time for inner work before outward action.':'A balance of flowing and blocked energy: some areas are ready, others need care.')+' The likely outcome is '+kw(draws[draws.length-1])+'.'}
- return'<div class="tinfo on story"><div class="pos">The story so far</div><p>'+t+'</p></div>'}
+ return(q?'<p class="note">Your question: “'+esc(q)+'”</p>':'')+'<p class="tsub treveal">'+(draws.length>1?'Tap each card to turn it over.':'Tap the card to turn it over.')+'</p>'+head+'<div id="tstory"></div>'+row+'</div>'+dots+'<div class="tinfos" id="tinfos">'+list+'</div><button class="tghost" data-ta="revealall" id="revall">Reveal all</button>'}
+function storyHTML(R,draws,sp,q){const kw=d=>{const w=TAROT[d.i][4].split(' · ')[0];return d.rev?'held-back '+w:w},n=draws.length,lab=SPREADS[sp]?SPREADS[sp].labels:[];q=q||'';
+ const sc=draws.reduce((t,d,k)=>{if(/fear|Against/.test(lab[k]||''))return t;const y=YN[d.i];return t+(y===0?0:(d.rev?-y:y))},0),m=draws.filter((d,k)=>!/fear|Against/.test(lab[k]||'')).length||1,av=sc/m;
+ const V=av>=.4?['Go ahead','The cards are mostly supportive. Move forward with care.','the cards say go ahead']:av<=-.2?['Slow down','The cards ask for patience. Prepare first and avoid rushing.','the cards say slow down']:['Mixed','Some things are ready and some need time. Act on what is clear and wait on the rest.','the cards are mixed'];
+ const pick=sp==='three'||sp==='chart'?1:0,kd=draws[Math.min(pick,n-1)];let flow='';
+ if(n===3)flow='<li><b>The path</b>From '+kw(draws[0])+', through '+kw(draws[1])+', towards '+kw(draws[2])+'.</li>';
+ else if(n>3)flow='<li><b>Heading</b>The likely outcome is '+kw(draws[n-1])+'.</li>';
+ return'<div class="tinfo on story"><div class="pos">In short</div><ul class="sum"><li><b>Verdict</b><span class="vd">'+V[0]+'.</span> '+V[1]+'</li>'+(q?'<li><b>Your question</b>“'+esc(q)+'”: '+V[2]+'.</li>':'')+flow+'<li><b>Do next</b>'+tdo(kd)+'</li></ul></div>'}
 function renderTarot(R){const d=new Date().toLocaleDateString(LOC(),{weekday:'long',day:'numeric',month:'long'});
  const tile=(k,t,s,ic,act,cls,off)=>'<button class="tile'+(cls||'')+'"'+(off?' disabled':'')+' data-ta="'+act+'"'+(act==='start'?' data-sp="'+k+'"':'')+'><span class="ti">'+tileIcon(ic)+'</span><b>'+t+'</b><small>'+s+'</small></button>';
  const back='<div class="tcard"><div class="in"><div class="f">'+TAROT_BACK_LITE+'</div></div></div>';
@@ -3504,7 +3517,7 @@ function pickCard(k,btn){const n=SPREADS[TS.sp].n,p=TS.picked,i=p.indexOf(k);buz
 function burst(el,n){n=n||12;const r=el.getBoundingClientRect(),w=document.createElement('div'),cols=['#FFD54A','#F2B84B','#C9A0FF','#FFFFFF'];w.className='burst';w.style.cssText='left:'+(r.left+r.width/2)+'px;top:'+(r.top+r.height/2)+'px';for(let i=0;i<n;i++){const s=document.createElement('i'),a=i*(360/n)+Math.random()*20,d=(n>12?70:50)+Math.random()*(n>12?110:50);s.style.setProperty('--x',Math.cos(a*Math.PI/180)*d+'px');s.style.setProperty('--y',Math.sin(a*Math.PI/180)*d+'px');s.style.background=cols[i%4];s.style.boxShadow='0 0 8px '+cols[i%4];w.appendChild(s)}document.body.appendChild(w);setTimeout(()=>w.remove(),1000)}
 function afterFlip(){const cards=[...document.querySelectorAll('#trow .tcard')];if(!cards.length||!cards.every(c=>c.classList.contains('flipped')))return;
  const yn=$('#ynout');if(yn)yn.hidden=false;if($('#revall'))$('#revall').hidden=true;const t=document.querySelector('.treveal');if(t)t.hidden=true;
- if(TS&&TS.draws){$('#tstory').innerHTML=storyHTML(CUR,TS.draws,TS.sp)}$('#tact').hidden=false;const cb=$('#clarbtn');if(cb)cb.hidden=!TS||TS.clar||TS.draws.length>3||!TS.deck.length;
+ if(TS&&TS.draws){$('#tstory').innerHTML=storyHTML(CUR,TS.draws,TS.sp,TS.q)}$('#tact').hidden=false;const cb=$('#clarbtn');if(cb)cb.hidden=!TS||TS.clar||TS.draws.length>3||!TS.deck.length;
  if(TS&&TS.sp==='daily'&&typeof markTask==='function'){markTask('tarot',true);if(typeof renderHomes==='function')renderHomes()}}
 function flipCard(c,instant){if(c.classList.contains('flipped'))return;c.classList.remove('ready');
  const show=()=>{const i=document.querySelector('.tinfo[data-i="'+c.getAttribute('data-i')+'"]');if(i)i.classList.add('on');setTimeout(afterFlip,50)};
