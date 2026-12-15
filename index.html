@@ -3590,6 +3590,10 @@ $('#p-name').addEventListener('click',e=>{if(!CUR)return;const t=e.target;let b;
  if(b=t.closest('[data-try]')){const alt=b.getAttribute('data-try');CUR.inp.alt=alt;$('#p-name').innerHTML=renderName(CUR,CUR.inp.name,alt);animateIn();const a=$('#cmp');if(a)a.scrollIntoView({behavior:'smooth',block:'start'})}});
 let _phT=null;
 $('#p-number').addEventListener('input',e=>{if(!CUR||!e.target.closest('#ph1,#ph2'))return;clearTimeout(_phT);_phT=setTimeout(()=>{const o=$('#phout');if(o){o.innerHTML=phoneResultHTML(CUR,$('#ph1').value,$('#ph2').value);animateIn()}},250)});
+ /* v53: remember the number typed on the Phone tab so Home stops asking for it */
+ let _phS=null;$('#p-number').addEventListener('input',e=>{if(!CUR||!e.target.closest('#ph1'))return;clearTimeout(_phS);_phS=setTimeout(()=>{const d=phoneDigits($('#ph1').value);if(d.length<10||d.length>10||d===(CUR.inp.phone||''))return;
+  if(ACTIVE==='me'){const f=$('#phone');if(f)f.value=d;save();CUR.inp.phone=d;if(ME)ME.inp.phone=d}else{const fam=loadFam(),x=fam.find(y=>y.id===ACTIVE);if(!x)return;x.phone=d;saveFam(fam);CUR.inp.phone=d}
+  renderHomes()},700)});
 
 /* ===== v19 UI: profile state, tradition, tasks, homes, Vāstu, family ===== */
 CITY_LIST=CITIES;var ME=null;
